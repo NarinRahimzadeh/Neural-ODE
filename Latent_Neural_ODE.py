@@ -8,6 +8,7 @@ from torchdiffeq import odeint
 import warnings
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 import copy
+from pathlib import Path
 
 warnings.filterwarnings("ignore")
 
@@ -21,11 +22,15 @@ Z_COL  = "V"
 U_COLS = ["N"]     
 ALL_COLS = [Z_COL] + U_COLS
 
-file_path = "/Users/naarinrahimzadeh/Downloads/homoclinic_ground_truth.csv"
+BASE_DIR = Path(__file__).resolve().parent
+file_path = BASE_DIR / "homoclinic_ground_truth.csv"
 try:
     raw = pd.read_csv(file_path)
 except FileNotFoundError:
-    print(f"File not found: {file_path}. Please update the path.")
+    print(
+        f"File not found: {file_path}. "
+        "Put 'homoclinic_ground_truth.csv' in the project folder or update file_path."
+    )
     exit()
 
 for c in ALL_COLS + ["t"]:
